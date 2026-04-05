@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="me.eungwang.backendtest.domain.review.ReviewMapper">
+
+    <select id="findByProductId" resultType="me.eungwang.backendtest.domain.review.Review">
+        SELECT id, user_id, product_id, rating, content, created_at
+        FROM reviews
+        WHERE product_id = #{productId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="findByUserEmail" resultType="me.eungwang.backendtest.domain.review.Review">
+        SELECT r.id, r.user_id, r.product_id, r.rating, r.content, r.created_at
+        FROM reviews r
+        INNER JOIN users u ON r.user_id = u.id
+        WHERE u.email = #{email}
+        ORDER BY r.created_at DESC
+    </select>
+
+</mapper>

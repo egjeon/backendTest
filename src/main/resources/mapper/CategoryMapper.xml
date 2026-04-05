@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="me.eungwang.backendtest.domain.category.CategoryMapper">
+
+    <select id="findAll" resultType="me.eungwang.backendtest.domain.category.Category">
+        SELECT id, name, parent_id
+        FROM categories
+        ORDER BY parent_id NULLS FIRST, id
+    </select>
+
+    <!-- Self JOIN: 소분류 + 대분류명 -->
+    <select id="findAllWithParent" resultType="me.eungwang.backendtest.dto.CategoryTreeDto">
+        SELECT c.id,
+               c.name,
+               c.parent_id,
+               p.name AS parent_name
+        FROM categories c
+        LEFT JOIN categories p ON c.parent_id = p.id
+        ORDER BY c.parent_id NULLS FIRST, c.id
+    </select>
+
+</mapper>
